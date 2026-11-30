@@ -2072,8 +2072,7 @@ endif
 	while ! KUBECONFIG=$(KIND_KUBECONFIG) $(KUBECTL) create -f $(REPO_ROOT)/charts/crd.projectcalico.org.v1/templates/eck/; do echo "Waiting for ECK CRDs to be created"; sleep 2; done
 
 	# These may have already been created, depending on where we're getting our CRDs from. So use apply.
-	while ! KUBECONFIG=$(KIND_KUBECONFIG) $(KUBECTL) apply -f $(REPO_ROOT)/libcalico-go/config/crd/policy.networking.k8s.io_adminnetworkpolicies.yaml; do echo "Waiting for ANP CRDs to be created"; sleep 2; done
-	while ! KUBECONFIG=$(KIND_KUBECONFIG) $(KUBECTL) apply -f $(REPO_ROOT)/libcalico-go/config/crd/policy.networking.k8s.io_baselineadminnetworkpolicies.yaml; do echo "Waiting for CRDs to be created"; sleep 2; done
+	while ! KUBECONFIG=$(KIND_KUBECONFIG) $(KUBECTL) apply -f $(REPO_ROOT)/libcalico-go/config/crd/policy.networking.k8s.io_clusternetworkpolicies.yaml; do echo "Waiting for CNP CRDs to be created"; sleep 2; done
 
 	# Install mutating admission policies (only for v3 CRDs, since they reference projectcalico.org/v3 resources).
 ifeq ($(CALICO_API_GROUP),projectcalico.org/v3)
