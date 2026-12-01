@@ -2,14 +2,14 @@
 # This file contains Makefile configuration parameters and metadata for this branch.
 #################################################################################################
 # The project Go version
-GO_VERSION=1.26.10
+GO_VERSION=1.26.11
 # Go toolchain for the third_party/ trees whose go.mod needs a Go newer than
 # GO_VERSION; everything else builds on GO_VERSION. "+auto" means at least this,
 # newer only if a tree asks. Keep it on a current patch release -- this is the
 # Go that ends up in those binaries.
-THIRD_PARTY_GOTOOLCHAIN=go1.26.10+auto
+THIRD_PARTY_GOTOOLCHAIN=go1.26.11+auto
 # Version of Kubernetes to use for dependencies, tests, registry.k8s.io/kubectl, and kubectl binary release.
-K8S_VERSION=v1.36.5
+K8S_VERSION=v1.36.6
 # The version of LLVM to use for go-build and calico/base images.
 LLVM_VERSION=21.1.8
 

@@ -1,6 +1,6 @@
 module github.com/tigera/api
 
-go 1.26.10
+go 1.26.11
 
 require (
 	github.com/jinzhu/copier v0.4.0
