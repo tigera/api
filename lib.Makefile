@@ -2747,6 +2747,23 @@ ELASTIC_MEMORY ?= 2GB
 ## Run elasticsearch as a container (tigera-elastic)
 .PHONY: run-elastic
 run-elastic: $(REPO_ROOT)/.elasticsearch.created
+ifeq ($(NATIVE_GO_BUILD),true)
+# Without docker, a server already on localhost:9200 (a CI sidecar, say) is the
+# one to use.
+$(REPO_ROOT)/.elasticsearch.created:
+	@n=0; while ! curl -sf localhost:9200 >/dev/null; do \
+		n=$$((n + 1)); [ $$n -le 90 ] || { echo "No Elasticsearch on localhost:9200 after 3 minutes" >&2; exit 1; }; \
+		echo "Waiting for Elasticsearch to come up..."; sleep 2; \
+	done
+	curl -XPUT -H "Content-Type: application/json" http://localhost:9200/_cluster/settings -d '{"transient": {"cluster.routing.allocation.disk.threshold_enabled": false }}'
+	curl -XPUT -H "Content-Type: application/json" http://localhost:9200/_all/_settings -d '{"index.blocks.read_only_allow_delete": null}'
+	touch $@
+
+## Stop elasticsearch: a server this did not start is left alone.
+.PHONY: stop-elastic
+stop-elastic:
+	rm -rf $(REPO_ROOT)/.elasticsearch.created
+else
 $(REPO_ROOT)/.elasticsearch.created:
 	# Run ES on Docker.
 	docker run --detach \
@@ -2773,6 +2790,7 @@ $(REPO_ROOT)/.elasticsearch.created:
 stop-elastic:
 	-docker rm -f tigera-elastic
 	rm -rf $(REPO_ROOT)/.elasticsearch.created
+endif
 
 ###############################################################################
 # Common functions for building windows images.
