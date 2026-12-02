@@ -17,7 +17,7 @@ RUST_BUILD_VER=1.99.1
 
 # Calico Enterprise shipping images now builds on UBI 10. For Calico OSS to Enterprise merges,
 # please don't downgrade the base image back to UBI 9.
-CALICO_BASE_VER=ubi10-1791567192
+CALICO_BASE_VER=ubi10-1796068399
 
 # Version of various tools used in the build and tests.
 COREDNS_VERSION=1.5.2
@@ -50,10 +50,10 @@ CALICO_VERSION=v3.33.0
 # The operator declares these on the CRs that ECK and Prometheus Operator manage,
 # so a build that ships one version and declares another is a bug. Renovate bumps
 # them; see the regex managers in renovate.json.
-ELASTIC_VERSION=8.19.24
-KIBANA_VERSION=8.19.24
-PROMETHEUS_VERSION=v3.15.1
-ALERTMANAGER_VERSION=v0.34.0
+ELASTIC_VERSION=8.19.26
+KIBANA_VERSION=8.19.26
+PROMETHEUS_VERSION=v3.16.0
+ALERTMANAGER_VERSION=v0.35.1
 
 # The Semaphore calico-private ID, used when making calls to the Semaphore API.
 SEMAPHORE_PROJECT_ID=8a309869-f767-49dc-924f-fa927edbf657
