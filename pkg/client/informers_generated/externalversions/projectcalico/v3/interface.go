@@ -10,95 +10,95 @@ import (
 
 // Interface provides access to all the informers in this group version.
 type Interface interface {
-	// AlertExceptions returns a AlertExceptionInformer.
+	// AlertExceptions returns a TypedAlertExceptionInformer.
 	AlertExceptions() TypedAlertExceptionInformer
-	// AuthorizationReviews returns a AuthorizationReviewInformer.
+	// AuthorizationReviews returns a TypedAuthorizationReviewInformer.
 	AuthorizationReviews() TypedAuthorizationReviewInformer
-	// BFDConfigurations returns a BFDConfigurationInformer.
+	// BFDConfigurations returns a TypedBFDConfigurationInformer.
 	BFDConfigurations() TypedBFDConfigurationInformer
-	// BGPConfigurations returns a BGPConfigurationInformer.
+	// BGPConfigurations returns a TypedBGPConfigurationInformer.
 	BGPConfigurations() TypedBGPConfigurationInformer
-	// BGPFilters returns a BGPFilterInformer.
+	// BGPFilters returns a TypedBGPFilterInformer.
 	BGPFilters() TypedBGPFilterInformer
-	// BGPPeers returns a BGPPeerInformer.
+	// BGPPeers returns a TypedBGPPeerInformer.
 	BGPPeers() TypedBGPPeerInformer
-	// BlockAffinities returns a BlockAffinityInformer.
+	// BlockAffinities returns a TypedBlockAffinityInformer.
 	BlockAffinities() TypedBlockAffinityInformer
-	// CalicoNodeStatuses returns a CalicoNodeStatusInformer.
+	// CalicoNodeStatuses returns a TypedCalicoNodeStatusInformer.
 	CalicoNodeStatuses() TypedCalicoNodeStatusInformer
-	// ClusterInformations returns a ClusterInformationInformer.
+	// ClusterInformations returns a TypedClusterInformationInformer.
 	ClusterInformations() TypedClusterInformationInformer
-	// DeepPacketInspections returns a DeepPacketInspectionInformer.
+	// DeepPacketInspections returns a TypedDeepPacketInspectionInformer.
 	DeepPacketInspections() TypedDeepPacketInspectionInformer
-	// EgressGatewayPolicies returns a EgressGatewayPolicyInformer.
+	// EgressGatewayPolicies returns a TypedEgressGatewayPolicyInformer.
 	EgressGatewayPolicies() TypedEgressGatewayPolicyInformer
-	// ExternalNetworks returns a ExternalNetworkInformer.
+	// ExternalNetworks returns a TypedExternalNetworkInformer.
 	ExternalNetworks() TypedExternalNetworkInformer
-	// FelixConfigurations returns a FelixConfigurationInformer.
+	// FelixConfigurations returns a TypedFelixConfigurationInformer.
 	FelixConfigurations() TypedFelixConfigurationInformer
-	// GlobalAlerts returns a GlobalAlertInformer.
+	// GlobalAlerts returns a TypedGlobalAlertInformer.
 	GlobalAlerts() TypedGlobalAlertInformer
-	// GlobalAlertTemplates returns a GlobalAlertTemplateInformer.
+	// GlobalAlertTemplates returns a TypedGlobalAlertTemplateInformer.
 	GlobalAlertTemplates() TypedGlobalAlertTemplateInformer
-	// GlobalNetworkPolicies returns a GlobalNetworkPolicyInformer.
+	// GlobalNetworkPolicies returns a TypedGlobalNetworkPolicyInformer.
 	GlobalNetworkPolicies() TypedGlobalNetworkPolicyInformer
-	// GlobalNetworkSets returns a GlobalNetworkSetInformer.
+	// GlobalNetworkSets returns a TypedGlobalNetworkSetInformer.
 	GlobalNetworkSets() TypedGlobalNetworkSetInformer
-	// GlobalReports returns a GlobalReportInformer.
+	// GlobalReports returns a TypedGlobalReportInformer.
 	GlobalReports() TypedGlobalReportInformer
-	// GlobalReportTypes returns a GlobalReportTypeInformer.
+	// GlobalReportTypes returns a TypedGlobalReportTypeInformer.
 	GlobalReportTypes() TypedGlobalReportTypeInformer
-	// GlobalThreatFeeds returns a GlobalThreatFeedInformer.
+	// GlobalThreatFeeds returns a TypedGlobalThreatFeedInformer.
 	GlobalThreatFeeds() TypedGlobalThreatFeedInformer
-	// HostEndpoints returns a HostEndpointInformer.
+	// HostEndpoints returns a TypedHostEndpointInformer.
 	HostEndpoints() TypedHostEndpointInformer
-	// HostQoSNodeStatuses returns a HostQoSNodeStatusInformer.
+	// HostQoSNodeStatuses returns a TypedHostQoSNodeStatusInformer.
 	HostQoSNodeStatuses() TypedHostQoSNodeStatusInformer
-	// HostQoSPolicies returns a HostQoSPolicyInformer.
+	// HostQoSPolicies returns a TypedHostQoSPolicyInformer.
 	HostQoSPolicies() TypedHostQoSPolicyInformer
-	// IPAMBlocks returns a IPAMBlockInformer.
+	// IPAMBlocks returns a TypedIPAMBlockInformer.
 	IPAMBlocks() TypedIPAMBlockInformer
-	// IPAMConfigurations returns a IPAMConfigurationInformer.
+	// IPAMConfigurations returns a TypedIPAMConfigurationInformer.
 	IPAMConfigurations() TypedIPAMConfigurationInformer
-	// IPAMHandles returns a IPAMHandleInformer.
+	// IPAMHandles returns a TypedIPAMHandleInformer.
 	IPAMHandles() TypedIPAMHandleInformer
-	// IPPools returns a IPPoolInformer.
+	// IPPools returns a TypedIPPoolInformer.
 	IPPools() TypedIPPoolInformer
-	// IPReservations returns a IPReservationInformer.
+	// IPReservations returns a TypedIPReservationInformer.
 	IPReservations() TypedIPReservationInformer
-	// KubeControllersConfigurations returns a KubeControllersConfigurationInformer.
+	// KubeControllersConfigurations returns a TypedKubeControllersConfigurationInformer.
 	KubeControllersConfigurations() TypedKubeControllersConfigurationInformer
-	// LicenseKeys returns a LicenseKeyInformer.
+	// LicenseKeys returns a TypedLicenseKeyInformer.
 	LicenseKeys() TypedLicenseKeyInformer
-	// ManagedClusters returns a ManagedClusterInformer.
+	// ManagedClusters returns a TypedManagedClusterInformer.
 	ManagedClusters() TypedManagedClusterInformer
-	// Networks returns a NetworkInformer.
+	// Networks returns a TypedNetworkInformer.
 	Networks() TypedNetworkInformer
-	// NetworkPolicies returns a NetworkPolicyInformer.
+	// NetworkPolicies returns a TypedNetworkPolicyInformer.
 	NetworkPolicies() TypedNetworkPolicyInformer
-	// NetworkSets returns a NetworkSetInformer.
+	// NetworkSets returns a TypedNetworkSetInformer.
 	NetworkSets() TypedNetworkSetInformer
-	// PacketCaptures returns a PacketCaptureInformer.
+	// PacketCaptures returns a TypedPacketCaptureInformer.
 	PacketCaptures() TypedPacketCaptureInformer
-	// PolicyRecommendationScopes returns a PolicyRecommendationScopeInformer.
+	// PolicyRecommendationScopes returns a TypedPolicyRecommendationScopeInformer.
 	PolicyRecommendationScopes() TypedPolicyRecommendationScopeInformer
-	// Profiles returns a ProfileInformer.
+	// Profiles returns a TypedProfileInformer.
 	Profiles() TypedProfileInformer
-	// RemoteClusterConfigurations returns a RemoteClusterConfigurationInformer.
+	// RemoteClusterConfigurations returns a TypedRemoteClusterConfigurationInformer.
 	RemoteClusterConfigurations() TypedRemoteClusterConfigurationInformer
-	// SecurityEventWebhooks returns a SecurityEventWebhookInformer.
+	// SecurityEventWebhooks returns a TypedSecurityEventWebhookInformer.
 	SecurityEventWebhooks() TypedSecurityEventWebhookInformer
-	// StagedGlobalNetworkPolicies returns a StagedGlobalNetworkPolicyInformer.
+	// StagedGlobalNetworkPolicies returns a TypedStagedGlobalNetworkPolicyInformer.
 	StagedGlobalNetworkPolicies() TypedStagedGlobalNetworkPolicyInformer
-	// StagedKubernetesNetworkPolicies returns a StagedKubernetesNetworkPolicyInformer.
+	// StagedKubernetesNetworkPolicies returns a TypedStagedKubernetesNetworkPolicyInformer.
 	StagedKubernetesNetworkPolicies() TypedStagedKubernetesNetworkPolicyInformer
-	// StagedNetworkPolicies returns a StagedNetworkPolicyInformer.
+	// StagedNetworkPolicies returns a TypedStagedNetworkPolicyInformer.
 	StagedNetworkPolicies() TypedStagedNetworkPolicyInformer
-	// Tiers returns a TierInformer.
+	// Tiers returns a TypedTierInformer.
 	Tiers() TypedTierInformer
-	// UISettings returns a UISettingsInformer.
+	// UISettings returns a TypedUISettingsInformer.
 	UISettings() TypedUISettingsInformer
-	// UISettingsGroups returns a UISettingsGroupInformer.
+	// UISettingsGroups returns a TypedUISettingsGroupInformer.
 	UISettingsGroups() TypedUISettingsGroupInformer
 }
 
