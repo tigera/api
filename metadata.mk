@@ -17,7 +17,7 @@ RUST_BUILD_VER=1.99.1
 
 # Calico Enterprise shipping images now builds on UBI 10. For Calico OSS to Enterprise merges,
 # please don't downgrade the base image back to UBI 9.
-CALICO_BASE_VER=ubi10-1796068399
+CALICO_BASE_VER=ubi10-1796173107
 
 # Version of various tools used in the build and tests.
 COREDNS_VERSION=1.5.2
