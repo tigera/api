@@ -27,6 +27,7 @@ type GlobalReportTypeInterface interface {
 	Create(ctx context.Context, globalReportType *projectcalicov3.GlobalReportType, opts v1.CreateOptions) (*projectcalicov3.GlobalReportType, error)
 	Update(ctx context.Context, globalReportType *projectcalicov3.GlobalReportType, opts v1.UpdateOptions) (*projectcalicov3.GlobalReportType, error)
 	Delete(ctx context.Context, name string, opts v1.DeleteOptions) error
+	DeleteWithResult(ctx context.Context, name string, opts v1.DeleteOptions) (v1.APIResult, error)
 	DeleteCollection(ctx context.Context, opts v1.DeleteOptions, listOpts v1.ListOptions) error
 	Get(ctx context.Context, name string, opts v1.GetOptions) (*projectcalicov3.GlobalReportType, error)
 	List(ctx context.Context, opts v1.ListOptions) (*projectcalicov3.GlobalReportTypeList, error)
