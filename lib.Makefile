@@ -503,7 +503,8 @@ DOCKER_BUILD_THIRD_PARTY = $(DOCKER_BUILD) \
 	--build-arg THIRD_PARTY_REGISTRY=$(THIRD_PARTY_REGISTRY) \
 	--build-arg THIRD_PARTY_RELEASE_BRANCH=$(THIRD_PARTY_RELEASE_BRANCH)
 
-fetch_file = $(REPO_ROOT)/hack/fetch-file $(1) $(2)
+# Other repos download this file as their Makefile.common and have no hack/ scripts.
+fetch_file = $(if $(wildcard $(REPO_ROOT)/hack/fetch-file),$(REPO_ROOT)/hack/fetch-file $(1) $(2),curl -sSfL --retry 5 -o $(2) $(1))
 fetch_repo = $(REPO_ROOT)/hack/fetch-repo $(1) $(2) $(3)
 
 # Fail a clone that needs credentials instead of blocking on git's terminal
@@ -1783,6 +1784,7 @@ check-dirty:
 # This setup is used to download and install the `crane` binary into $(REPO_ROOT)/bin/crane (or crane.exe for Windows).
 
 .PHONY: bin/crane
+CRANE_VERSION ?= v0.21.6
 CRANE_URL = https://github.com/google/go-containerregistry/releases/download/$(CRANE_VERSION)/go-containerregistry_$(CRANE_OS)_$(CRANE_ARCH).tar.gz
 
 # Special case for Windows - we don't use this yet, it will need testing
