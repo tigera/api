@@ -16,7 +16,9 @@ set -eo pipefail
 
 : "${PACKAGE_NAME:?PACKAGE_NAME must be set}"
 
-REPO_ROOT="/go/src/${PACKAGE_NAME}"
+# API_ROOT for a run outside the go-build container, where the package is not
+# under /go/src.
+REPO_ROOT="${API_ROOT:-/go/src/${PACKAGE_NAME}}"
 HEADER="${REPO_ROOT}/hack/boilerplate/boilerplate.go.txt"
 
 ###############################################################################
@@ -144,4 +146,4 @@ informer-gen \
 # Patch the fake Calico client to return a fake.RESTClient instead of nil. This
 # prevents flakes in tests where a background goroutine tries to use the REST
 # client. Enterprise-only; not present in the OSS script.
-git apply -p2 < "${REPO_ROOT}/return-fake-rest-client.patch"
+patch -p2 -d "${REPO_ROOT}" < "${REPO_ROOT}/return-fake-rest-client.patch"
