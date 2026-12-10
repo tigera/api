@@ -27,6 +27,10 @@ type BGPFilterRuleV6ApplyConfiguration struct {
 	// PrefixLength is ignored.  If PrefixLength is nil and CIDR is set, the CIDR's own
 	// prefix length is used as the minimum and /128 (for V6) as the maximum.
 	PrefixLength *BGPFilterPrefixLengthV6ApplyConfiguration `json:"prefixLength,omitempty"`
+	// If set, this filter rule will only apply to routes equal to or inside a Service IP range
+	// of the given type, as configured on the default BGPConfiguration.
+	// Cannot be combined with CIDR, MatchOperator or PrefixLength.  Only valid in export rules.
+	Services *BGPFilterServiceMatchApplyConfiguration `json:"services,omitempty"`
 	// If set to "RemotePeers": for export rules, this filter rule will only apply to routes
 	// learned from BGP peers (i.e. re-advertised routes), not locally originated routes.
 	// For import rules, this field is redundant because imported routes are by definition
@@ -81,6 +85,14 @@ func (b *BGPFilterRuleV6ApplyConfiguration) WithCIDR(value string) *BGPFilterRul
 // If called multiple times, the PrefixLength field is set to the value of the last call.
 func (b *BGPFilterRuleV6ApplyConfiguration) WithPrefixLength(value *BGPFilterPrefixLengthV6ApplyConfiguration) *BGPFilterRuleV6ApplyConfiguration {
 	b.PrefixLength = value
+	return b
+}
+
+// WithServices sets the Services field in the declarative configuration to the given value
+// and returns the receiver, so that objects can be built by chaining "With" function invocations.
+// If called multiple times, the Services field is set to the value of the last call.
+func (b *BGPFilterRuleV6ApplyConfiguration) WithServices(value *BGPFilterServiceMatchApplyConfiguration) *BGPFilterRuleV6ApplyConfiguration {
+	b.Services = value
 	return b
 }
 

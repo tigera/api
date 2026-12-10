@@ -188,6 +188,11 @@ func (in BGPFilterRuleV6) OpenAPIModelName() string {
 }
 
 // OpenAPIModelName returns the OpenAPI model name for this type.
+func (in BGPFilterServiceMatch) OpenAPIModelName() string {
+	return "com.github.tigera.api.pkg.apis.projectcalico.v3.BGPFilterServiceMatch"
+}
+
+// OpenAPIModelName returns the OpenAPI model name for this type.
 func (in BGPFilterSetPriority) OpenAPIModelName() string {
 	return "com.github.tigera.api.pkg.apis.projectcalico.v3.BGPFilterSetPriority"
 }

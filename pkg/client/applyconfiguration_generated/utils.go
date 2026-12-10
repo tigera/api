@@ -76,6 +76,8 @@ func ForKind(kind schema.GroupVersionKind) interface{} {
 		return &projectcalicov3.BGPFilterRuleV4ApplyConfiguration{}
 	case v3.SchemeGroupVersion.WithKind("BGPFilterRuleV6"):
 		return &projectcalicov3.BGPFilterRuleV6ApplyConfiguration{}
+	case v3.SchemeGroupVersion.WithKind("BGPFilterServiceMatch"):
+		return &projectcalicov3.BGPFilterServiceMatchApplyConfiguration{}
 	case v3.SchemeGroupVersion.WithKind("BGPFilterSetPriority"):
 		return &projectcalicov3.BGPFilterSetPriorityApplyConfiguration{}
 	case v3.SchemeGroupVersion.WithKind("BGPFilterSpec"):

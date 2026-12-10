@@ -48,6 +48,8 @@ type BGPFilter struct {
 }
 
 // BGPFilterSpec contains the IPv4 and IPv6 filter rules of the BGP Filter.
+// +kubebuilder:validation:XValidation:rule="!has(self.importV4) || self.importV4.all(r, !has(r.services))",message="services may only be used in export rules",reason=FieldValueInvalid,fieldPath=".importV4"
+// +kubebuilder:validation:XValidation:rule="!has(self.importV6) || self.importV6.all(r, !has(r.services))",message="services may only be used in export rules",reason=FieldValueInvalid,fieldPath=".importV6"
 type BGPFilterSpec struct {
 	// The ordered set of IPv4 BGPFilter rules acting on exporting routes to a peer.
 	// +listType=atomic
@@ -72,6 +74,8 @@ type BGPFilterSpec struct {
 // +kubebuilder:validation:XValidation:rule="(has(self.cidr) && size(self.cidr) > 0) == (has(self.matchOperator) && size(self.matchOperator) > 0)",message="cidr and matchOperator must both be set or both be empty",reason=FieldValueInvalid
 // +kubebuilder:validation:XValidation:rule="!has(self.prefixLength) || (has(self.cidr) && size(self.cidr) > 0)",message="cidr is required when prefixLength is set",reason=FieldValueInvalid
 // +kubebuilder:validation:XValidation:rule="!has(self.operations) || size(self.operations) == 0 || self.action == 'Accept'",message="operations may only be used with action Accept"
+// +kubebuilder:validation:XValidation:rule="!has(self.services) || !has(self.cidr) || size(self.cidr) == 0",message="CIDR and services cannot be set together",reason=FieldValueInvalid
+// +kubebuilder:validation:XValidation:rule="!has(self.services) || ((!has(self.matchOperator) || size(self.matchOperator) == 0) && !has(self.prefixLength))",message="services cannot be combined with matchOperator or prefixLength",reason=FieldValueInvalid
 type BGPFilterRuleV4 struct {
 	// If non-empty, this filter rule will only apply when the route being exported or imported
 	// "matches" the given CIDR - where the definition of "matches" is according to
@@ -89,6 +93,12 @@ type BGPFilterRuleV4 struct {
 	// prefix length is used as the minimum and /32 (for V4) as the maximum.
 	// +optional
 	PrefixLength *BGPFilterPrefixLengthV4 `json:"prefixLength,omitempty" validate:"omitempty"`
+
+	// If set, this filter rule will only apply to routes equal to or inside a Service IP range
+	// of the given type, as configured on the default BGPConfiguration.
+	// Cannot be combined with CIDR, MatchOperator or PrefixLength.  Only valid in export rules.
+	// +optional
+	Services *BGPFilterServiceMatch `json:"services,omitempty" validate:"omitempty"`
 
 	// If set to "RemotePeers": for export rules, this filter rule will only apply to routes
 	// learned from BGP peers (i.e. re-advertised routes), not locally originated routes.
@@ -151,6 +161,8 @@ type BGPFilterRuleV4 struct {
 // +kubebuilder:validation:XValidation:rule="(has(self.cidr) && size(self.cidr) > 0) == (has(self.matchOperator) && size(self.matchOperator) > 0)",message="cidr and matchOperator must both be set or both be empty",reason=FieldValueInvalid
 // +kubebuilder:validation:XValidation:rule="!has(self.prefixLength) || (has(self.cidr) && size(self.cidr) > 0)",message="cidr is required when prefixLength is set",reason=FieldValueInvalid
 // +kubebuilder:validation:XValidation:rule="!has(self.operations) || size(self.operations) == 0 || self.action == 'Accept'",message="operations may only be used with action Accept"
+// +kubebuilder:validation:XValidation:rule="!has(self.services) || !has(self.cidr) || size(self.cidr) == 0",message="CIDR and services cannot be set together",reason=FieldValueInvalid
+// +kubebuilder:validation:XValidation:rule="!has(self.services) || ((!has(self.matchOperator) || size(self.matchOperator) == 0) && !has(self.prefixLength))",message="services cannot be combined with matchOperator or prefixLength",reason=FieldValueInvalid
 type BGPFilterRuleV6 struct {
 	// If non-empty, this filter rule will only apply when the route being exported or imported
 	// "matches" the given CIDR - where the definition of "matches" is according to
@@ -168,6 +180,12 @@ type BGPFilterRuleV6 struct {
 	// prefix length is used as the minimum and /128 (for V6) as the maximum.
 	// +optional
 	PrefixLength *BGPFilterPrefixLengthV6 `json:"prefixLength,omitempty" validate:"omitempty"`
+
+	// If set, this filter rule will only apply to routes equal to or inside a Service IP range
+	// of the given type, as configured on the default BGPConfiguration.
+	// Cannot be combined with CIDR, MatchOperator or PrefixLength.  Only valid in export rules.
+	// +optional
+	Services *BGPFilterServiceMatch `json:"services,omitempty" validate:"omitempty"`
 
 	// If set to "RemotePeers": for export rules, this filter rule will only apply to routes
 	// learned from BGP peers (i.e. re-advertised routes), not locally originated routes.
@@ -249,6 +267,28 @@ type BGPFilterMatchSource string
 
 const (
 	BGPFilterSourceRemotePeers BGPFilterMatchSource = "RemotePeers"
+)
+
+// BGPFilterServiceMatch selects Service routes by the type of their IP.
+// +mapType=atomic
+type BGPFilterServiceMatch struct {
+	// Type names one of the Service IP range lists on the default BGPConfiguration: ClusterIP for
+	// serviceClusterIPs, ExternalIP for serviceExternalIPs, LoadBalancerIP for
+	// serviceLoadBalancerIPs.  Routes equal to or inside one of those ranges match, host routes
+	// included.  If no range of that type is configured the rule matches nothing.  This is the
+	// type of the IP range, not the Service's spec.type.  If CALICO_ADVERTISE_CLUSTER_IPS is
+	// set on the node, it replaces the serviceClusterIPs list for ClusterIP.
+	Type BGPFilterServiceIPType `json:"type" validate:"required,oneof=ClusterIP ExternalIP LoadBalancerIP"`
+}
+
+// BGPFilterServiceIPType names a Service IP range type on BGPConfiguration.
+// +kubebuilder:validation:Enum=ClusterIP;ExternalIP;LoadBalancerIP
+type BGPFilterServiceIPType string
+
+const (
+	BGPFilterServiceIPTypeClusterIP      BGPFilterServiceIPType = "ClusterIP"
+	BGPFilterServiceIPTypeExternalIP     BGPFilterServiceIPType = "ExternalIP"
+	BGPFilterServiceIPTypeLoadBalancerIP BGPFilterServiceIPType = "LoadBalancerIP"
 )
 
 // +kubebuilder:validation:Enum=Equal;NotEqual;In;NotIn

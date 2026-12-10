@@ -59,6 +59,7 @@ func GetOpenAPIDefinitions(ref common.ReferenceCallback) map[string]common.OpenA
 		v3.BGPFilterPrependASPath{}.OpenAPIModelName():                    schema_pkg_apis_projectcalico_v3_BGPFilterPrependASPath(ref),
 		v3.BGPFilterRuleV4{}.OpenAPIModelName():                           schema_pkg_apis_projectcalico_v3_BGPFilterRuleV4(ref),
 		v3.BGPFilterRuleV6{}.OpenAPIModelName():                           schema_pkg_apis_projectcalico_v3_BGPFilterRuleV6(ref),
+		v3.BGPFilterServiceMatch{}.OpenAPIModelName():                     schema_pkg_apis_projectcalico_v3_BGPFilterServiceMatch(ref),
 		v3.BGPFilterSetPriority{}.OpenAPIModelName():                      schema_pkg_apis_projectcalico_v3_BGPFilterSetPriority(ref),
 		v3.BGPFilterSpec{}.OpenAPIModelName():                             schema_pkg_apis_projectcalico_v3_BGPFilterSpec(ref),
 		v3.BGPPassword{}.OpenAPIModelName():                               schema_pkg_apis_projectcalico_v3_BGPPassword(ref),
@@ -2313,6 +2314,12 @@ func schema_pkg_apis_projectcalico_v3_BGPFilterRuleV4(ref common.ReferenceCallba
 							Ref:         ref(v3.BGPFilterPrefixLengthV4{}.OpenAPIModelName()),
 						},
 					},
+					"services": {
+						SchemaProps: spec.SchemaProps{
+							Description: "If set, this filter rule will only apply to routes equal to or inside a Service IP range of the given type, as configured on the default BGPConfiguration. Cannot be combined with CIDR, MatchOperator or PrefixLength.  Only valid in export rules.",
+							Ref:         ref(v3.BGPFilterServiceMatch{}.OpenAPIModelName()),
+						},
+					},
 					"source": {
 						SchemaProps: spec.SchemaProps{
 							Description: "If set to \"RemotePeers\": for export rules, this filter rule will only apply to routes learned from BGP peers (i.e. re-advertised routes), not locally originated routes. For import rules, this field is redundant because imported routes are by definition from BGP peers.",
@@ -2408,7 +2415,7 @@ func schema_pkg_apis_projectcalico_v3_BGPFilterRuleV4(ref common.ReferenceCallba
 			},
 		},
 		Dependencies: []string{
-			v3.BGPFilterCommunityMatch{}.OpenAPIModelName(), v3.BGPFilterOperation{}.OpenAPIModelName(), v3.BGPFilterPrefixLengthV4{}.OpenAPIModelName()},
+			v3.BGPFilterCommunityMatch{}.OpenAPIModelName(), v3.BGPFilterOperation{}.OpenAPIModelName(), v3.BGPFilterPrefixLengthV4{}.OpenAPIModelName(), v3.BGPFilterServiceMatch{}.OpenAPIModelName()},
 	}
 }
 
@@ -2432,6 +2439,12 @@ func schema_pkg_apis_projectcalico_v3_BGPFilterRuleV6(ref common.ReferenceCallba
 							Ref:         ref(v3.BGPFilterPrefixLengthV6{}.OpenAPIModelName()),
 						},
 					},
+					"services": {
+						SchemaProps: spec.SchemaProps{
+							Description: "If set, this filter rule will only apply to routes equal to or inside a Service IP range of the given type, as configured on the default BGPConfiguration. Cannot be combined with CIDR, MatchOperator or PrefixLength.  Only valid in export rules.",
+							Ref:         ref(v3.BGPFilterServiceMatch{}.OpenAPIModelName()),
+						},
+					},
 					"source": {
 						SchemaProps: spec.SchemaProps{
 							Description: "If set to \"RemotePeers\": for export rules, this filter rule will only apply to routes learned from BGP peers (i.e. re-advertised routes), not locally originated routes. For import rules, this field is redundant because imported routes are by definition from BGP peers.",
@@ -2527,7 +2540,34 @@ func schema_pkg_apis_projectcalico_v3_BGPFilterRuleV6(ref common.ReferenceCallba
 			},
 		},
 		Dependencies: []string{
-			v3.BGPFilterCommunityMatch{}.OpenAPIModelName(), v3.BGPFilterOperation{}.OpenAPIModelName(), v3.BGPFilterPrefixLengthV6{}.OpenAPIModelName()},
+			v3.BGPFilterCommunityMatch{}.OpenAPIModelName(), v3.BGPFilterOperation{}.OpenAPIModelName(), v3.BGPFilterPrefixLengthV6{}.OpenAPIModelName(), v3.BGPFilterServiceMatch{}.OpenAPIModelName()},
+	}
+}
+
+func schema_pkg_apis_projectcalico_v3_BGPFilterServiceMatch(ref common.ReferenceCallback) common.OpenAPIDefinition {
+	return common.OpenAPIDefinition{
+		Schema: spec.Schema{
+			SchemaProps: spec.SchemaProps{
+				Description: "BGPFilterServiceMatch selects Service routes by the type of their IP.",
+				Type:        []string{"object"},
+				Properties: map[string]spec.Schema{
+					"type": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Type names one of the Service IP range lists on the default BGPConfiguration: ClusterIP for serviceClusterIPs, ExternalIP for serviceExternalIPs, LoadBalancerIP for serviceLoadBalancerIPs.  Routes equal to or inside one of those ranges match, host routes included.  If no range of that type is configured the rule matches nothing.  This is the type of the IP range, not the Service's spec.type.  If CALICO_ADVERTISE_CLUSTER_IPS is set on the node, it replaces the serviceClusterIPs list for ClusterIP.",
+							Default:     "",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+				},
+				Required: []string{"type"},
+			},
+			VendorExtensible: spec.VendorExtensible{
+				Extensions: spec.Extensions{
+					"x-kubernetes-map-type": "atomic",
+				},
+			},
+		},
 	}
 }
 
