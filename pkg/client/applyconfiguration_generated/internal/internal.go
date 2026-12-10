@@ -547,6 +547,9 @@ var schemaYAML = typed.YAMLObject(`types:
     - name: priority
       type:
         scalar: numeric
+    - name: services
+      type:
+        namedType: com.github.tigera.api.pkg.apis.projectcalico.v3.BGPFilterServiceMatch
     - name: source
       type:
         scalar: string
@@ -591,9 +594,20 @@ var schemaYAML = typed.YAMLObject(`types:
     - name: priority
       type:
         scalar: numeric
+    - name: services
+      type:
+        namedType: com.github.tigera.api.pkg.apis.projectcalico.v3.BGPFilterServiceMatch
     - name: source
       type:
         scalar: string
+    elementRelationship: atomic
+- name: com.github.tigera.api.pkg.apis.projectcalico.v3.BGPFilterServiceMatch
+  map:
+    fields:
+    - name: type
+      type:
+        scalar: string
+      default: ""
     elementRelationship: atomic
 - name: com.github.tigera.api.pkg.apis.projectcalico.v3.BGPFilterSetPriority
   map:

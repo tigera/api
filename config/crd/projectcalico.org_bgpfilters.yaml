@@ -232,6 +232,29 @@ spec:
                         maximum: 2147483646
                         minimum: 1
                         type: integer
+                      services:
+                        description: |-
+                          If set, this filter rule will only apply to routes equal to or inside a Service IP range
+                          of the given type, as configured on the default BGPConfiguration.
+                          Cannot be combined with CIDR, MatchOperator or PrefixLength.  Only valid in export rules.
+                        properties:
+                          type:
+                            description: |-
+                              Type names one of the Service IP range lists on the default BGPConfiguration: ClusterIP for
+                              serviceClusterIPs, ExternalIP for serviceExternalIPs, LoadBalancerIP for
+                              serviceLoadBalancerIPs.  Routes equal to or inside one of those ranges match, host routes
+                              included.  If no range of that type is configured the rule matches nothing.  This is the
+                              type of the IP range, not the Service's spec.type.  If CALICO_ADVERTISE_CLUSTER_IPS is
+                              set on the node, it replaces the serviceClusterIPs list for ClusterIP.
+                            enum:
+                              - ClusterIP
+                              - ExternalIP
+                              - LoadBalancerIP
+                            type: string
+                        required:
+                          - type
+                        type: object
+                        x-kubernetes-map-type: atomic
                       source:
                         description: |-
                           If set to "RemotePeers": for export rules, this filter rule will only apply to routes
@@ -260,6 +283,16 @@ spec:
                         rule:
                           "!has(self.operations) || size(self.operations) == 0 ||
                           self.action == 'Accept'"
+                      - message: CIDR and services cannot be set together
+                        reason: FieldValueInvalid
+                        rule:
+                          "!has(self.services) || !has(self.cidr) || size(self.cidr)
+                          == 0"
+                      - message: services cannot be combined with matchOperator or prefixLength
+                        reason: FieldValueInvalid
+                        rule:
+                          "!has(self.services) || ((!has(self.matchOperator) || size(self.matchOperator)
+                          == 0) && !has(self.prefixLength))"
                   type: array
                   x-kubernetes-list-type: atomic
                 exportV6:
@@ -455,6 +488,29 @@ spec:
                         maximum: 2147483646
                         minimum: 1
                         type: integer
+                      services:
+                        description: |-
+                          If set, this filter rule will only apply to routes equal to or inside a Service IP range
+                          of the given type, as configured on the default BGPConfiguration.
+                          Cannot be combined with CIDR, MatchOperator or PrefixLength.  Only valid in export rules.
+                        properties:
+                          type:
+                            description: |-
+                              Type names one of the Service IP range lists on the default BGPConfiguration: ClusterIP for
+                              serviceClusterIPs, ExternalIP for serviceExternalIPs, LoadBalancerIP for
+                              serviceLoadBalancerIPs.  Routes equal to or inside one of those ranges match, host routes
+                              included.  If no range of that type is configured the rule matches nothing.  This is the
+                              type of the IP range, not the Service's spec.type.  If CALICO_ADVERTISE_CLUSTER_IPS is
+                              set on the node, it replaces the serviceClusterIPs list for ClusterIP.
+                            enum:
+                              - ClusterIP
+                              - ExternalIP
+                              - LoadBalancerIP
+                            type: string
+                        required:
+                          - type
+                        type: object
+                        x-kubernetes-map-type: atomic
                       source:
                         description: |-
                           If set to "RemotePeers": for export rules, this filter rule will only apply to routes
@@ -483,6 +539,16 @@ spec:
                         rule:
                           "!has(self.operations) || size(self.operations) == 0 ||
                           self.action == 'Accept'"
+                      - message: CIDR and services cannot be set together
+                        reason: FieldValueInvalid
+                        rule:
+                          "!has(self.services) || !has(self.cidr) || size(self.cidr)
+                          == 0"
+                      - message: services cannot be combined with matchOperator or prefixLength
+                        reason: FieldValueInvalid
+                        rule:
+                          "!has(self.services) || ((!has(self.matchOperator) || size(self.matchOperator)
+                          == 0) && !has(self.prefixLength))"
                   type: array
                   x-kubernetes-list-type: atomic
                 importV4:
@@ -678,6 +744,29 @@ spec:
                         maximum: 2147483646
                         minimum: 1
                         type: integer
+                      services:
+                        description: |-
+                          If set, this filter rule will only apply to routes equal to or inside a Service IP range
+                          of the given type, as configured on the default BGPConfiguration.
+                          Cannot be combined with CIDR, MatchOperator or PrefixLength.  Only valid in export rules.
+                        properties:
+                          type:
+                            description: |-
+                              Type names one of the Service IP range lists on the default BGPConfiguration: ClusterIP for
+                              serviceClusterIPs, ExternalIP for serviceExternalIPs, LoadBalancerIP for
+                              serviceLoadBalancerIPs.  Routes equal to or inside one of those ranges match, host routes
+                              included.  If no range of that type is configured the rule matches nothing.  This is the
+                              type of the IP range, not the Service's spec.type.  If CALICO_ADVERTISE_CLUSTER_IPS is
+                              set on the node, it replaces the serviceClusterIPs list for ClusterIP.
+                            enum:
+                              - ClusterIP
+                              - ExternalIP
+                              - LoadBalancerIP
+                            type: string
+                        required:
+                          - type
+                        type: object
+                        x-kubernetes-map-type: atomic
                       source:
                         description: |-
                           If set to "RemotePeers": for export rules, this filter rule will only apply to routes
@@ -706,6 +795,16 @@ spec:
                         rule:
                           "!has(self.operations) || size(self.operations) == 0 ||
                           self.action == 'Accept'"
+                      - message: CIDR and services cannot be set together
+                        reason: FieldValueInvalid
+                        rule:
+                          "!has(self.services) || !has(self.cidr) || size(self.cidr)
+                          == 0"
+                      - message: services cannot be combined with matchOperator or prefixLength
+                        reason: FieldValueInvalid
+                        rule:
+                          "!has(self.services) || ((!has(self.matchOperator) || size(self.matchOperator)
+                          == 0) && !has(self.prefixLength))"
                   type: array
                   x-kubernetes-list-type: atomic
                 importV6:
@@ -901,6 +1000,29 @@ spec:
                         maximum: 2147483646
                         minimum: 1
                         type: integer
+                      services:
+                        description: |-
+                          If set, this filter rule will only apply to routes equal to or inside a Service IP range
+                          of the given type, as configured on the default BGPConfiguration.
+                          Cannot be combined with CIDR, MatchOperator or PrefixLength.  Only valid in export rules.
+                        properties:
+                          type:
+                            description: |-
+                              Type names one of the Service IP range lists on the default BGPConfiguration: ClusterIP for
+                              serviceClusterIPs, ExternalIP for serviceExternalIPs, LoadBalancerIP for
+                              serviceLoadBalancerIPs.  Routes equal to or inside one of those ranges match, host routes
+                              included.  If no range of that type is configured the rule matches nothing.  This is the
+                              type of the IP range, not the Service's spec.type.  If CALICO_ADVERTISE_CLUSTER_IPS is
+                              set on the node, it replaces the serviceClusterIPs list for ClusterIP.
+                            enum:
+                              - ClusterIP
+                              - ExternalIP
+                              - LoadBalancerIP
+                            type: string
+                        required:
+                          - type
+                        type: object
+                        x-kubernetes-map-type: atomic
                       source:
                         description: |-
                           If set to "RemotePeers": for export rules, this filter rule will only apply to routes
@@ -929,9 +1051,28 @@ spec:
                         rule:
                           "!has(self.operations) || size(self.operations) == 0 ||
                           self.action == 'Accept'"
+                      - message: CIDR and services cannot be set together
+                        reason: FieldValueInvalid
+                        rule:
+                          "!has(self.services) || !has(self.cidr) || size(self.cidr)
+                          == 0"
+                      - message: services cannot be combined with matchOperator or prefixLength
+                        reason: FieldValueInvalid
+                        rule:
+                          "!has(self.services) || ((!has(self.matchOperator) || size(self.matchOperator)
+                          == 0) && !has(self.prefixLength))"
                   type: array
                   x-kubernetes-list-type: atomic
               type: object
+              x-kubernetes-validations:
+                - fieldPath: .importV4
+                  message: services may only be used in export rules
+                  reason: FieldValueInvalid
+                  rule: "!has(self.importV4) || self.importV4.all(r, !has(r.services))"
+                - fieldPath: .importV6
+                  message: services may only be used in export rules
+                  reason: FieldValueInvalid
+                  rule: "!has(self.importV6) || self.importV6.all(r, !has(r.services))"
           required:
             - metadata
             - spec
