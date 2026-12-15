@@ -52,6 +52,8 @@ func ForKind(kind schema.GroupVersionKind) interface{} {
 		return &projectcalicov3.BFDConfigurationSpecApplyConfiguration{}
 	case v3.SchemeGroupVersion.WithKind("BFDInterface"):
 		return &projectcalicov3.BFDInterfaceApplyConfiguration{}
+	case v3.SchemeGroupVersion.WithKind("BFDMultihop"):
+		return &projectcalicov3.BFDMultihopApplyConfiguration{}
 	case v3.SchemeGroupVersion.WithKind("BGPConfiguration"):
 		return &projectcalicov3.BGPConfigurationApplyConfiguration{}
 	case v3.SchemeGroupVersion.WithKind("BGPConfigurationSpec"):
@@ -86,6 +88,8 @@ func ForKind(kind schema.GroupVersionKind) interface{} {
 		return &projectcalicov3.BGPPasswordApplyConfiguration{}
 	case v3.SchemeGroupVersion.WithKind("BGPPeer"):
 		return &projectcalicov3.BGPPeerApplyConfiguration{}
+	case v3.SchemeGroupVersion.WithKind("BGPPeerBFD"):
+		return &projectcalicov3.BGPPeerBFDApplyConfiguration{}
 	case v3.SchemeGroupVersion.WithKind("BGPPeerSpec"):
 		return &projectcalicov3.BGPPeerSpecApplyConfiguration{}
 	case v3.SchemeGroupVersion.WithKind("BlockAffinity"):

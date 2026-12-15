@@ -45,6 +45,7 @@ func GetOpenAPIDefinitions(ref common.ReferenceCallback) map[string]common.OpenA
 		v3.BFDConfigurationList{}.OpenAPIModelName():                      schema_pkg_apis_projectcalico_v3_BFDConfigurationList(ref),
 		v3.BFDConfigurationSpec{}.OpenAPIModelName():                      schema_pkg_apis_projectcalico_v3_BFDConfigurationSpec(ref),
 		v3.BFDInterface{}.OpenAPIModelName():                              schema_pkg_apis_projectcalico_v3_BFDInterface(ref),
+		v3.BFDMultihop{}.OpenAPIModelName():                               schema_pkg_apis_projectcalico_v3_BFDMultihop(ref),
 		v3.BGPConfiguration{}.OpenAPIModelName():                          schema_pkg_apis_projectcalico_v3_BGPConfiguration(ref),
 		v3.BGPConfigurationList{}.OpenAPIModelName():                      schema_pkg_apis_projectcalico_v3_BGPConfigurationList(ref),
 		v3.BGPConfigurationSpec{}.OpenAPIModelName():                      schema_pkg_apis_projectcalico_v3_BGPConfigurationSpec(ref),
@@ -64,6 +65,7 @@ func GetOpenAPIDefinitions(ref common.ReferenceCallback) map[string]common.OpenA
 		v3.BGPFilterSpec{}.OpenAPIModelName():                             schema_pkg_apis_projectcalico_v3_BGPFilterSpec(ref),
 		v3.BGPPassword{}.OpenAPIModelName():                               schema_pkg_apis_projectcalico_v3_BGPPassword(ref),
 		v3.BGPPeer{}.OpenAPIModelName():                                   schema_pkg_apis_projectcalico_v3_BGPPeer(ref),
+		v3.BGPPeerBFD{}.OpenAPIModelName():                                schema_pkg_apis_projectcalico_v3_BGPPeerBFD(ref),
 		v3.BGPPeerList{}.OpenAPIModelName():                               schema_pkg_apis_projectcalico_v3_BGPPeerList(ref),
 		v3.BGPPeerSpec{}.OpenAPIModelName():                               schema_pkg_apis_projectcalico_v3_BGPPeerSpec(ref),
 		v3.BPFConntrackTimeouts{}.OpenAPIModelName():                      schema_pkg_apis_projectcalico_v3_BPFConntrackTimeouts(ref),
@@ -1586,11 +1588,17 @@ func schema_pkg_apis_projectcalico_v3_BFDConfigurationSpec(ref common.ReferenceC
 							},
 						},
 					},
+					"multihop": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Multihop holds the BFD parameters for sessions to BGP peers that are not directly connected. These sessions come from BGPPeers with failureDetectionMode \"BFD\". When Multihop is not set, they use the defaults of its fields.",
+							Ref:         ref(v3.BFDMultihop{}.OpenAPIModelName()),
+						},
+					},
 				},
 			},
 		},
 		Dependencies: []string{
-			v3.BFDInterface{}.OpenAPIModelName()},
+			v3.BFDInterface{}.OpenAPIModelName(), v3.BFDMultihop{}.OpenAPIModelName()},
 	}
 }
 
@@ -1635,6 +1643,46 @@ func schema_pkg_apis_projectcalico_v3_BFDInterface(ref common.ReferenceCallback)
 					},
 				},
 				Required: []string{"matchPattern"},
+			},
+		},
+		Dependencies: []string{
+			metav1.Duration{}.OpenAPIModelName()},
+	}
+}
+
+func schema_pkg_apis_projectcalico_v3_BFDMultihop(ref common.ReferenceCallback) common.OpenAPIDefinition {
+	return common.OpenAPIDefinition{
+		Schema: spec.Schema{
+			SchemaProps: spec.SchemaProps{
+				Description: "BFDMultihop contains the parameters for multi-hop BFD sessions. Its defaults suit a routed path: they detect a failure in about a second.",
+				Type:        []string{"object"},
+				Properties: map[string]spec.Schema{
+					"minimumRecvInterval": {
+						SchemaProps: spec.SchemaProps{
+							Description: "MinimumRecvInterval is the minimum interval between received BFD packets. Must be a whole number of milliseconds, from 1ms to 1h.",
+							Ref:         ref(metav1.Duration{}.OpenAPIModelName()),
+						},
+					},
+					"minimumSendInterval": {
+						SchemaProps: spec.SchemaProps{
+							Description: "MinimumSendInterval is the minimum interval between transmitted BFD packets. Must be a whole number of milliseconds, from 1ms to 1h.",
+							Ref:         ref(metav1.Duration{}.OpenAPIModelName()),
+						},
+					},
+					"idleSendInterval": {
+						SchemaProps: spec.SchemaProps{
+							Description: "IdleSendInterval is the interval between transmitted BFD packets while the session is down. Must be a whole number of milliseconds, from 1ms to 1h.",
+							Ref:         ref(metav1.Duration{}.OpenAPIModelName()),
+						},
+					},
+					"multiplier": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Multiplier is the number of intervals that must pass without receiving a BFD packet before the peer is considered down.",
+							Type:        []string{"integer"},
+							Format:      "int32",
+						},
+					},
+				},
 			},
 		},
 		Dependencies: []string{
@@ -2746,6 +2794,33 @@ func schema_pkg_apis_projectcalico_v3_BGPPeer(ref common.ReferenceCallback) comm
 	}
 }
 
+func schema_pkg_apis_projectcalico_v3_BGPPeerBFD(ref common.ReferenceCallback) common.OpenAPIDefinition {
+	return common.OpenAPIDefinition{
+		Schema: spec.Schema{
+			SchemaProps: spec.SchemaProps{
+				Description: "BGPPeerBFD holds the per-peer BFD settings.",
+				Type:        []string{"object"},
+				Properties: map[string]spec.Schema{
+					"failureAction": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Specifies what to do when BFD reports that the peer is down.  Default value \"CloseSession\" means to close the BGP session and remove the peer's routes. \"GracefulRestart\" means to start graceful restart for the peer, which keeps its routes for the restart time.  Use \"GracefulRestart\" for a peer whose BFD stops when its BGP daemon restarts.",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+					"plannedRestartSignal": {
+						SchemaProps: spec.SchemaProps{
+							Description: "Specifies how to tell the peer about a planned restart.  \"AdminDown\" means that calico-node signals the BFD AdminDown state to the peer before a planned stop, and keeps the BGP session when the peer signals AdminDown.  \"None\" means neither.  When unset, the signal is \"AdminDown\" if FailureDetectionMode is \"BFD\" and \"None\" otherwise.  Use \"None\" for a peer that closes the BGP session when it receives AdminDown.",
+							Type:        []string{"string"},
+							Format:      "",
+						},
+					},
+				},
+			},
+		},
+	}
+}
+
 func schema_pkg_apis_projectcalico_v3_BGPPeerList(ref common.ReferenceCallback) common.OpenAPIDefinition {
 	return common.OpenAPIDefinition{
 		Schema: spec.Schema{
@@ -2887,9 +2962,15 @@ func schema_pkg_apis_projectcalico_v3_BGPPeerSpec(ref common.ReferenceCallback) 
 					},
 					"failureDetectionMode": {
 						SchemaProps: spec.SchemaProps{
-							Description: "Specifies whether and how to detect loss of connectivity on the peerings generated by this BGPPeer resource.  Default value \"None\" means nothing beyond BGP's own (slow) hold timer.  \"BFDIfDirectlyConnected\" means to use BFD when the peer is directly connected.",
+							Description: "Specifies whether and how to detect loss of connectivity on the peerings generated by this BGPPeer resource.  Default value \"None\" means nothing beyond BGP's own (slow) hold timer.  \"BFDIfDirectlyConnected\" means to use BFD when the peer is directly connected. \"BFD\" means to use BFD on every peering, including multi-hop peerings to peers that are not directly connected.  A multi-hop peering gets BFD only when it has a source address, so not when SourceAddress is \"None\".",
 							Type:        []string{"string"},
 							Format:      "",
+						},
+					},
+					"bfd": {
+						SchemaProps: spec.SchemaProps{
+							Description: "BFD holds the BFD settings for the peerings generated by this BGPPeer resource.  It requires FailureDetectionMode \"BFD\" or \"BFDIfDirectlyConnected\".",
+							Ref:         ref(v3.BGPPeerBFD{}.OpenAPIModelName()),
 						},
 					},
 					"restartMode": {
@@ -2997,7 +3078,7 @@ func schema_pkg_apis_projectcalico_v3_BGPPeerSpec(ref common.ReferenceCallback) 
 			},
 		},
 		Dependencies: []string{
-			v3.BGPPassword{}.OpenAPIModelName(), metav1.Duration{}.OpenAPIModelName()},
+			v3.BGPPassword{}.OpenAPIModelName(), v3.BGPPeerBFD{}.OpenAPIModelName(), metav1.Duration{}.OpenAPIModelName()},
 	}
 }
 

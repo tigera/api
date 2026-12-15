@@ -11,6 +11,10 @@ package v3
 type BFDConfigurationSpecApplyConfiguration struct {
 	NodeSelector *string                          `json:"nodeSelector,omitempty"`
 	Interfaces   []BFDInterfaceApplyConfiguration `json:"interfaces,omitempty"`
+	// Multihop holds the BFD parameters for sessions to BGP peers that are not directly
+	// connected. These sessions come from BGPPeers with failureDetectionMode "BFD". When
+	// Multihop is not set, they use the defaults of its fields.
+	Multihop *BFDMultihopApplyConfiguration `json:"multihop,omitempty"`
 }
 
 // BFDConfigurationSpecApplyConfiguration constructs a declarative configuration of the BFDConfigurationSpec type for use with
@@ -37,5 +41,13 @@ func (b *BFDConfigurationSpecApplyConfiguration) WithInterfaces(values ...*BFDIn
 		}
 		b.Interfaces = append(b.Interfaces, *values[i])
 	}
+	return b
+}
+
+// WithMultihop sets the Multihop field in the declarative configuration to the given value
+// and returns the receiver, so that objects can be built by chaining "With" function invocations.
+// If called multiple times, the Multihop field is set to the value of the last call.
+func (b *BFDConfigurationSpecApplyConfiguration) WithMultihop(value *BFDMultihopApplyConfiguration) *BFDConfigurationSpecApplyConfiguration {
+	b.Multihop = value
 	return b
 }
