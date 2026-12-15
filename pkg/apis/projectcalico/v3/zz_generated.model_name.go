@@ -118,6 +118,11 @@ func (in BFDInterface) OpenAPIModelName() string {
 }
 
 // OpenAPIModelName returns the OpenAPI model name for this type.
+func (in BFDMultihop) OpenAPIModelName() string {
+	return "com.github.tigera.api.pkg.apis.projectcalico.v3.BFDMultihop"
+}
+
+// OpenAPIModelName returns the OpenAPI model name for this type.
 func (in BGPConfiguration) OpenAPIModelName() string {
 	return "com.github.tigera.api.pkg.apis.projectcalico.v3.BGPConfiguration"
 }
@@ -210,6 +215,11 @@ func (in BGPPassword) OpenAPIModelName() string {
 // OpenAPIModelName returns the OpenAPI model name for this type.
 func (in BGPPeer) OpenAPIModelName() string {
 	return "com.github.tigera.api.pkg.apis.projectcalico.v3.BGPPeer"
+}
+
+// OpenAPIModelName returns the OpenAPI model name for this type.
+func (in BGPPeerBFD) OpenAPIModelName() string {
+	return "com.github.tigera.api.pkg.apis.projectcalico.v3.BGPPeerBFD"
 }
 
 // OpenAPIModelName returns the OpenAPI model name for this type.

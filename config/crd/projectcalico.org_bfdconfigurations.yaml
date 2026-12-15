@@ -84,6 +84,67 @@ spec:
                     type: object
                   type: array
                   x-kubernetes-list-type: atomic
+                multihop:
+                  description: |-
+                    Multihop holds the BFD parameters for sessions to BGP peers that are not directly
+                    connected. These sessions come from BGPPeers with failureDetectionMode "BFD". When
+                    Multihop is not set, they use the defaults of its fields.
+                  properties:
+                    idleSendInterval:
+                      default: 1s
+                      description: |-
+                        IdleSendInterval is the interval between transmitted BFD packets while the session is down.
+                        Must be a whole number of milliseconds, from 1ms to 1h.
+                      maxLength: 32
+                      pattern: ^([0-9]+(\.[0-9]+)?(ms|s|m|h))+$
+                      type: string
+                      x-kubernetes-validations:
+                        - message: must be from 1ms to 1h
+                          rule:
+                            duration(self) >= duration("1ms") && duration(self) <=
+                            duration("1h")
+                        - message: must be a whole number of milliseconds
+                          rule: int(duration(self)) % 1000000 == 0
+                    minimumRecvInterval:
+                      default: 300ms
+                      description: |-
+                        MinimumRecvInterval is the minimum interval between received BFD packets.
+                        Must be a whole number of milliseconds, from 1ms to 1h.
+                      maxLength: 32
+                      pattern: ^([0-9]+(\.[0-9]+)?(ms|s|m|h))+$
+                      type: string
+                      x-kubernetes-validations:
+                        - message: must be from 1ms to 1h
+                          rule:
+                            duration(self) >= duration("1ms") && duration(self) <=
+                            duration("1h")
+                        - message: must be a whole number of milliseconds
+                          rule: int(duration(self)) % 1000000 == 0
+                    minimumSendInterval:
+                      default: 300ms
+                      description: |-
+                        MinimumSendInterval is the minimum interval between transmitted BFD packets.
+                        Must be a whole number of milliseconds, from 1ms to 1h.
+                      maxLength: 32
+                      pattern: ^([0-9]+(\.[0-9]+)?(ms|s|m|h))+$
+                      type: string
+                      x-kubernetes-validations:
+                        - message: must be from 1ms to 1h
+                          rule:
+                            duration(self) >= duration("1ms") && duration(self) <=
+                            duration("1h")
+                        - message: must be a whole number of milliseconds
+                          rule: int(duration(self)) % 1000000 == 0
+                    multiplier:
+                      default: 3
+                      description:
+                        Multiplier is the number of intervals that must pass
+                        without receiving a BFD packet before the peer is considered
+                        down.
+                      maximum: 255
+                      minimum: 1
+                      type: integer
+                  type: object
                 nodeSelector:
                   maxLength: 1024
                   type: string
