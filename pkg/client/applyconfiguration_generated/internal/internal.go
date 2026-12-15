@@ -291,6 +291,9 @@ var schemaYAML = typed.YAMLObject(`types:
           elementType:
             namedType: com.github.tigera.api.pkg.apis.projectcalico.v3.BFDInterface
           elementRelationship: atomic
+    - name: multihop
+      type:
+        namedType: com.github.tigera.api.pkg.apis.projectcalico.v3.BFDMultihop
     - name: nodeSelector
       type:
         scalar: string
@@ -303,6 +306,21 @@ var schemaYAML = typed.YAMLObject(`types:
     - name: matchPattern
       type:
         scalar: string
+    - name: minimumRecvInterval
+      type:
+        namedType: io.k8s.apimachinery.pkg.apis.meta.v1.Duration
+    - name: minimumSendInterval
+      type:
+        namedType: io.k8s.apimachinery.pkg.apis.meta.v1.Duration
+    - name: multiplier
+      type:
+        scalar: numeric
+- name: com.github.tigera.api.pkg.apis.projectcalico.v3.BFDMultihop
+  map:
+    fields:
+    - name: idleSendInterval
+      type:
+        namedType: io.k8s.apimachinery.pkg.apis.meta.v1.Duration
     - name: minimumRecvInterval
       type:
         namedType: io.k8s.apimachinery.pkg.apis.meta.v1.Duration
@@ -666,12 +684,24 @@ var schemaYAML = typed.YAMLObject(`types:
       type:
         namedType: com.github.tigera.api.pkg.apis.projectcalico.v3.BGPPeerSpec
       default: {}
+- name: com.github.tigera.api.pkg.apis.projectcalico.v3.BGPPeerBFD
+  map:
+    fields:
+    - name: failureAction
+      type:
+        scalar: string
+    - name: plannedRestartSignal
+      type:
+        scalar: string
 - name: com.github.tigera.api.pkg.apis.projectcalico.v3.BGPPeerSpec
   map:
     fields:
     - name: asNumber
       type:
         scalar: numeric
+    - name: bfd
+      type:
+        namedType: com.github.tigera.api.pkg.apis.projectcalico.v3.BGPPeerBFD
     - name: birdGatewayMode
       type:
         scalar: string
