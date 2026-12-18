@@ -81,6 +81,8 @@ type BGPConfigurationSpec struct {
 
 	// ASNumber is the default AS number used by a node. [Default: 64512]
 	// +optional
+	// +kubebuilder:validation:Type=integer
+	// +kubebuilder:validation:Minimum=1
 	ASNumber *numorstring.ASNumber `json:"asNumber,omitempty" validate:"omitempty" confignamev1:"as_num"`
 
 	// Extensions is a mapping of keys to values that can be used in custom BGP templates
