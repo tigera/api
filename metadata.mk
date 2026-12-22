@@ -83,7 +83,7 @@ GIT_USE_SSH = true
 EXTRA_DOCKER_ARGS += -e GOPRIVATE=github.com/tigera/*
 
 # The version of BIRD to use for calico/node builds and confd tests.
-BIRD_VERSION=v0.3.3-211-g9111ec3c
+BIRD_VERSION=v0.3.3-223-gdfb7352a
 
 # DEV_REGISTRIES configures the container image registries which are built from this
 # repository.
