@@ -8360,6 +8360,19 @@ func schema_pkg_apis_projectcalico_v3_FelixConfigurationSpec(ref common.Referenc
 							Format:      "double",
 						},
 					},
+					"hostQoSIngressLanes": {
+						SchemaProps: spec.SchemaProps{
+							Description: "HostQoSIngressLanes sets the number of token buckets (lanes) serving unreserved ingress on each NIC, capped at the NIC's receive queues. Higher values distribute load more evenly across CPUs; lower values give a single connection more of the bandwidth. 0 means 1 lane up to 25Gb/s of link capacity, and 4 above. [Default: 0]",
+							Type:        []string{"integer"},
+							Format:      "int32",
+						},
+					},
+					"hostQoSRefreshInterval": {
+						SchemaProps: spec.SchemaProps{
+							Description: "HostQoSRefreshInterval is how often Felix repairs out-of-band changes to host NIC QoS state; 0 disables. [Default: 90s]",
+							Ref:         ref(metav1.Duration{}.OpenAPIModelName()),
+						},
+					},
 				},
 			},
 		},
@@ -10201,6 +10214,13 @@ func schema_pkg_apis_projectcalico_v3_HostQoSNodeStatusStatus(ref common.Referen
 				Description: "HostQoSNodeStatusStatus is the state of the policy's bindings on this host.",
 				Type:        []string{"object"},
 				Properties: map[string]spec.Schema{
+					"observedGeneration": {
+						SchemaProps: spec.SchemaProps{
+							Description: "ObservedGeneration is the policy's metadata.generation this status reflects.",
+							Type:        []string{"integer"},
+							Format:      "int64",
+						},
+					},
 					"state": {
 						SchemaProps: spec.SchemaProps{
 							Description: "State summarizes the bindings; PartiallyApplied when they mix Applied with other states.",
@@ -10225,6 +10245,21 @@ func schema_pkg_apis_projectcalico_v3_HostQoSNodeStatusStatus(ref common.Referen
 								Schema: &spec.Schema{
 									SchemaProps: spec.SchemaProps{
 										Ref: ref(v3.HostQoSPolicyBindingStatus{}.OpenAPIModelName()),
+									},
+								},
+							},
+						},
+					},
+					"omittedBindings": {
+						SchemaProps: spec.SchemaProps{
+							Description: "OmittedBindings counts, by state, the bindings past Bindings' limit; non-Applied ones are listed first.",
+							Type:        []string{"object"},
+							AdditionalProperties: &spec.SchemaOrBool{
+								Allows: true,
+								Schema: &spec.Schema{
+									SchemaProps: spec.SchemaProps{
+										Type:   []string{"integer"},
+										Format: "int32",
 									},
 								},
 							},
@@ -13067,7 +13102,7 @@ func schema_pkg_apis_projectcalico_v3_NetworkResourcePool(ref common.ReferenceCa
 					},
 					"shares": {
 						SchemaProps: spec.SchemaProps{
-							Description: "Shares weights this pool's share of spare bandwidth; defaults to 1.",
+							Description: "Shares weights this pool's share of spare bandwidth; defaults to 1. A high ratio between pools' shares delays the smaller-share pools' packets. Ignored for an ingress catch-all, which has no sibling pools to share with.",
 							Type:        []string{"integer"},
 							Format:      "int32",
 						},

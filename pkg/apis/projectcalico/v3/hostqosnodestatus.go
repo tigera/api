@@ -62,8 +62,15 @@ type HostQoSNodeStatusSpec struct {
 	HostType HostType `json:"hostType"`
 }
 
+// HostQoSNodeStatusMaxBindings is the MaxItems of HostQoSNodeStatusStatus.Bindings.
+const HostQoSNodeStatusMaxBindings = 256
+
 // HostQoSNodeStatusStatus is the state of the policy's bindings on this host.
 type HostQoSNodeStatusStatus struct {
+	// ObservedGeneration is the policy's metadata.generation this status reflects.
+	// +optional
+	ObservedGeneration int64 `json:"observedGeneration,omitempty"`
+
 	// State summarizes the bindings; PartiallyApplied when they mix Applied with other states.
 	// +optional
 	State *HostQoSPolicyState `json:"state,omitempty"`
@@ -75,6 +82,10 @@ type HostQoSNodeStatusStatus struct {
 	// +listMapKey=interfaceName
 	// +kubebuilder:validation:MaxItems=256
 	Bindings []HostQoSPolicyBindingStatus `json:"bindings,omitempty"`
+
+	// OmittedBindings counts, by state, the bindings past Bindings' limit; non-Applied ones are listed first.
+	// +optional
+	OmittedBindings map[HostQoSPolicyState]int32 `json:"omittedBindings,omitempty"`
 
 	// +optional
 	LastTransitionTime *metav1.Time `json:"lastTransitionTime,omitempty"`
