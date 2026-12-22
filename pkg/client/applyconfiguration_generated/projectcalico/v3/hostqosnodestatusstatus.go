@@ -14,17 +14,29 @@ import (
 //
 // HostQoSNodeStatusStatus is the state of the policy's bindings on this host.
 type HostQoSNodeStatusStatusApplyConfiguration struct {
+	// ObservedGeneration is the policy's metadata.generation this status reflects.
+	ObservedGeneration *int64 `json:"observedGeneration,omitempty"`
 	// State summarizes the bindings; PartiallyApplied when they mix Applied with other states.
 	State *projectcalicov3.HostQoSPolicyState `json:"state,omitempty"`
 	// Bindings has one entry per (HostEndpoint, interface) the policy resolves to on this host.
-	Bindings           []HostQoSPolicyBindingStatusApplyConfiguration `json:"bindings,omitempty"`
-	LastTransitionTime *v1.Time                                       `json:"lastTransitionTime,omitempty"`
+	Bindings []HostQoSPolicyBindingStatusApplyConfiguration `json:"bindings,omitempty"`
+	// OmittedBindings counts, by state, the bindings past Bindings' limit; non-Applied ones are listed first.
+	OmittedBindings    map[projectcalicov3.HostQoSPolicyState]int32 `json:"omittedBindings,omitempty"`
+	LastTransitionTime *v1.Time                                     `json:"lastTransitionTime,omitempty"`
 }
 
 // HostQoSNodeStatusStatusApplyConfiguration constructs a declarative configuration of the HostQoSNodeStatusStatus type for use with
 // apply.
 func HostQoSNodeStatusStatus() *HostQoSNodeStatusStatusApplyConfiguration {
 	return &HostQoSNodeStatusStatusApplyConfiguration{}
+}
+
+// WithObservedGeneration sets the ObservedGeneration field in the declarative configuration to the given value
+// and returns the receiver, so that objects can be built by chaining "With" function invocations.
+// If called multiple times, the ObservedGeneration field is set to the value of the last call.
+func (b *HostQoSNodeStatusStatusApplyConfiguration) WithObservedGeneration(value int64) *HostQoSNodeStatusStatusApplyConfiguration {
+	b.ObservedGeneration = &value
+	return b
 }
 
 // WithState sets the State field in the declarative configuration to the given value
@@ -44,6 +56,20 @@ func (b *HostQoSNodeStatusStatusApplyConfiguration) WithBindings(values ...*Host
 			panic("nil value passed to WithBindings")
 		}
 		b.Bindings = append(b.Bindings, *values[i])
+	}
+	return b
+}
+
+// WithOmittedBindings puts the entries into the OmittedBindings field in the declarative configuration
+// and returns the receiver, so that objects can be build by chaining "With" function invocations.
+// If called multiple times, the entries provided by each call will be put on the OmittedBindings field,
+// overwriting an existing map entries in OmittedBindings field with the same key.
+func (b *HostQoSNodeStatusStatusApplyConfiguration) WithOmittedBindings(entries map[projectcalicov3.HostQoSPolicyState]int32) *HostQoSNodeStatusStatusApplyConfiguration {
+	if b.OmittedBindings == nil && len(entries) > 0 {
+		b.OmittedBindings = make(map[projectcalicov3.HostQoSPolicyState]int32, len(entries))
+	}
+	for k, v := range entries {
+		b.OmittedBindings[k] = v
 	}
 	return b
 }

@@ -98,11 +98,13 @@ type NetworkResourcePool struct {
 	Ingress *IngressPoolControl `json:"ingress,omitempty" validate:"omitempty"`
 
 	// Shares weights this pool's share of spare bandwidth; defaults to 1.
+	// A high ratio between pools' shares delays the smaller-share pools' packets.
+	// Ignored for an ingress catch-all, which has no sibling pools to share with.
 	// +optional
 	// +kubebuilder:default=1
 	// +kubebuilder:validation:Minimum=1
-	// +kubebuilder:validation:Maximum=1000
-	Shares *int32 `json:"shares,omitempty" validate:"omitempty,gte=1,lte=1000"`
+	// +kubebuilder:validation:Maximum=100
+	Shares *int32 `json:"shares,omitempty" validate:"omitempty,gte=1,lte=100"`
 }
 
 // NetworkPoolControl is the reservation, limit and traffic match for one direction of a pool.
@@ -308,15 +310,15 @@ const (
 	HostQoSPolicyCausePolicyCollision            = "PolicyCollision"
 	HostQoSPolicyCauseHEPCollision               = "HEPCollision"
 	HostQoSPolicyCauseInterfaceExcluded          = "InterfaceExcluded"
-	HostQoSPolicyCauseVersionSkew                = "VersionSkew"
 	HostQoSPolicyCauseInterfaceDown              = "InterfaceDown"
 	HostQoSPolicyCauseInterfaceBondMember        = "InterfaceBondMember" // bind the bond, not its member
 	HostQoSPolicyCauseForeignQdisc               = "ForeignQdisc"
-	HostQoSPolicyCauseClassIDCollision           = "ClassIDCollision"
+	HostQoSPolicyCauseClassIDCollision           = "ClassIDCollision" // the shaping last applied stays
 	HostQoSPolicyCauseIFBUnavailable             = "IFBUnavailable"
 	HostQoSPolicyCauseDataplaneFailure           = "DataplaneFailure"
-	HostQoSPolicyCauseCapacityUnknown            = "CapacityUnknown" // linkCapacity omitted, speed undetectable
-	HostQoSPolicyCauseReservationsExceedCapacity = "ReservationsExceedCapacity"
+	HostQoSPolicyCauseUnsupportedDataplane       = "UnsupportedDataplane"       // BPF in TC attach mode
+	HostQoSPolicyCauseCapacityUnknown            = "CapacityUnknown"            // linkCapacity omitted, speed undetectable
+	HostQoSPolicyCauseReservationsExceedCapacity = "ReservationsExceedCapacity" // the shaping last applied stays
 )
 
 // NewHostQoSPolicy creates a new (zeroed) HostQoSPolicy struct with the TypeMetadata
@@ -352,8 +354,8 @@ const DefaultHostQoSReservationSafetyMargin = 0.75
 // (resource.Quantity.Value()); margin is in (0,1]. Callers guard linkCapacity>0 before
 // calling.
 //
-// The clientv3 admission hook is the only consumer: it applies the margin against an explicit
-// spec.linkCapacity. Felix does not enforce it.
+// Felix's qosMgr is the only consumer: admission cannot sum reservations across pools, so
+// the margin is enforced at runtime, against spec.linkCapacity or the detected link speed.
 //
 // Takes Quantities rather than int64 bit/s: Quantity.Value() returns 0 for a value that
 // overflows int64, which would read as "no reservations" and pass every cap.

@@ -16,6 +16,8 @@ type NetworkResourcePoolApplyConfiguration struct {
 	// Ingress shapes and classifies traffic arriving at the host interface.
 	Ingress *IngressPoolControlApplyConfiguration `json:"ingress,omitempty"`
 	// Shares weights this pool's share of spare bandwidth; defaults to 1.
+	// A high ratio between pools' shares delays the smaller-share pools' packets.
+	// Ignored for an ingress catch-all, which has no sibling pools to share with.
 	Shares *int32 `json:"shares,omitempty"`
 }
 
