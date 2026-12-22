@@ -1288,6 +1288,14 @@ type FelixConfigurationSpecApplyConfiguration struct {
 	// HostQoSReservationSafetyMargin caps each direction's HostQoSPolicy reservations as a share
 	// of link capacity. [Default: 0.75]
 	HostQoSReservationSafetyMargin *float64 `json:"hostQoSReservationSafetyMargin,omitempty"`
+	// HostQoSIngressLanes sets the number of token buckets (lanes) serving unreserved ingress on each NIC,
+	// capped at the NIC's receive queues. Higher values distribute load more evenly across CPUs; lower
+	// values give a single connection more of the bandwidth. 0 means 1 lane up to 25Gb/s of link capacity,
+	// and 4 above. [Default: 0]
+	HostQoSIngressLanes *int `json:"hostQoSIngressLanes,omitempty"`
+	// HostQoSRefreshInterval is how often Felix repairs out-of-band changes to host
+	// NIC QoS state; 0 disables. [Default: 90s]
+	HostQoSRefreshInterval *v1.Duration `json:"hostQoSRefreshInterval,omitempty"`
 }
 
 // FelixConfigurationSpecApplyConfiguration constructs a declarative configuration of the FelixConfigurationSpec type for use with
@@ -3834,5 +3842,21 @@ func (b *FelixConfigurationSpecApplyConfiguration) WithBPFMaglevMaxServices(valu
 // If called multiple times, the HostQoSReservationSafetyMargin field is set to the value of the last call.
 func (b *FelixConfigurationSpecApplyConfiguration) WithHostQoSReservationSafetyMargin(value float64) *FelixConfigurationSpecApplyConfiguration {
 	b.HostQoSReservationSafetyMargin = &value
+	return b
+}
+
+// WithHostQoSIngressLanes sets the HostQoSIngressLanes field in the declarative configuration to the given value
+// and returns the receiver, so that objects can be built by chaining "With" function invocations.
+// If called multiple times, the HostQoSIngressLanes field is set to the value of the last call.
+func (b *FelixConfigurationSpecApplyConfiguration) WithHostQoSIngressLanes(value int) *FelixConfigurationSpecApplyConfiguration {
+	b.HostQoSIngressLanes = &value
+	return b
+}
+
+// WithHostQoSRefreshInterval sets the HostQoSRefreshInterval field in the declarative configuration to the given value
+// and returns the receiver, so that objects can be built by chaining "With" function invocations.
+// If called multiple times, the HostQoSRefreshInterval field is set to the value of the last call.
+func (b *FelixConfigurationSpecApplyConfiguration) WithHostQoSRefreshInterval(value v1.Duration) *FelixConfigurationSpecApplyConfiguration {
+	b.HostQoSRefreshInterval = &value
 	return b
 }

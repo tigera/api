@@ -2005,6 +2005,22 @@ type FelixConfigurationSpec struct {
 	// +kubebuilder:validation:ExclusiveMinimum=true
 	// +kubebuilder:validation:Maximum=1
 	HostQoSReservationSafetyMargin *float64 `json:"hostQoSReservationSafetyMargin,omitempty" validate:"omitempty,gt=0,lte=1"`
+
+	// HostQoSIngressLanes sets the number of token buckets (lanes) serving unreserved ingress on each NIC,
+	// capped at the NIC's receive queues. Higher values distribute load more evenly across CPUs; lower
+	// values give a single connection more of the bandwidth. 0 means 1 lane up to 25Gb/s of link capacity,
+	// and 4 above. [Default: 0]
+	// +optional
+	// +kubebuilder:validation:Minimum=0
+	// +kubebuilder:validation:Maximum=1024
+	HostQoSIngressLanes *int `json:"hostQoSIngressLanes,omitempty" validate:"omitempty,gte=0,lte=1024"`
+
+	// HostQoSRefreshInterval is how often Felix repairs out-of-band changes to host
+	// NIC QoS state; 0 disables. [Default: 90s]
+	// +optional
+	// +kubebuilder:validation:Type=string
+	// +kubebuilder:validation:XValidation:rule="duration(self) >= duration('0s')",message="must be a non-negative duration, such as 90s or 1m30s",reason=FieldValueInvalid
+	HostQoSRefreshInterval *metav1.Duration `json:"hostQoSRefreshInterval,omitempty" configv1timescale:"seconds"`
 }
 
 type HealthTimeoutOverride struct {

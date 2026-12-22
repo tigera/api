@@ -145,6 +145,20 @@ spec:
                 lastTransitionTime:
                   format: date-time
                   type: string
+                observedGeneration:
+                  description:
+                    ObservedGeneration is the policy's metadata.generation
+                    this status reflects.
+                  format: int64
+                  type: integer
+                omittedBindings:
+                  additionalProperties:
+                    format: int32
+                    type: integer
+                  description:
+                    OmittedBindings counts, by state, the bindings past Bindings'
+                    limit; non-Applied ones are listed first.
+                  type: object
                 state:
                   description:
                     State summarizes the bindings; PartiallyApplied when

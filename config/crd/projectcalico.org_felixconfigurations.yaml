@@ -1368,6 +1368,24 @@ spec:
                     type: object
                   type: array
                   x-kubernetes-list-type: atomic
+                hostQoSIngressLanes:
+                  description: |-
+                    HostQoSIngressLanes sets the number of token buckets (lanes) serving unreserved ingress on each NIC,
+                    capped at the NIC's receive queues. Higher values distribute load more evenly across CPUs; lower
+                    values give a single connection more of the bandwidth. 0 means 1 lane up to 25Gb/s of link capacity,
+                    and 4 above. [Default: 0]
+                  maximum: 1024
+                  minimum: 0
+                  type: integer
+                hostQoSRefreshInterval:
+                  description: |-
+                    HostQoSRefreshInterval is how often Felix repairs out-of-band changes to host
+                    NIC QoS state; 0 disables. [Default: 90s]
+                  type: string
+                  x-kubernetes-validations:
+                    - message: must be a non-negative duration, such as 90s or 1m30s
+                      reason: FieldValueInvalid
+                      rule: duration(self) >= duration('0s')
                 hostQoSReservationSafetyMargin:
                   description: |-
                     HostQoSReservationSafetyMargin caps each direction's HostQoSPolicy reservations as a share

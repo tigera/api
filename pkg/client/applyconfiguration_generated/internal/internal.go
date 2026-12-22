@@ -1993,6 +1993,12 @@ var schemaYAML = typed.YAMLObject(`types:
           elementType:
             namedType: com.github.tigera.api.pkg.apis.projectcalico.v3.HealthTimeoutOverride
           elementRelationship: atomic
+    - name: hostQoSIngressLanes
+      type:
+        scalar: numeric
+    - name: hostQoSRefreshInterval
+      type:
+        namedType: io.k8s.apimachinery.pkg.apis.meta.v1.Duration
     - name: hostQoSReservationSafetyMargin
       type:
         scalar: numeric
@@ -3009,6 +3015,14 @@ var schemaYAML = typed.YAMLObject(`types:
     - name: lastTransitionTime
       type:
         namedType: io.k8s.apimachinery.pkg.apis.meta.v1.Time
+    - name: observedGeneration
+      type:
+        scalar: numeric
+    - name: omittedBindings
+      type:
+        map:
+          elementType:
+            scalar: numeric
     - name: state
       type:
         scalar: string

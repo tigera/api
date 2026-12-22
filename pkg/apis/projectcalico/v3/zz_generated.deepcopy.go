@@ -4188,6 +4188,16 @@ func (in *FelixConfigurationSpec) DeepCopyInto(out *FelixConfigurationSpec) {
 		*out = new(float64)
 		**out = **in
 	}
+	if in.HostQoSIngressLanes != nil {
+		in, out := &in.HostQoSIngressLanes, &out.HostQoSIngressLanes
+		*out = new(int)
+		**out = **in
+	}
+	if in.HostQoSRefreshInterval != nil {
+		in, out := &in.HostQoSRefreshInterval, &out.HostQoSRefreshInterval
+		*out = new(v1.Duration)
+		**out = **in
+	}
 	return
 }
 
@@ -5235,6 +5245,13 @@ func (in *HostQoSNodeStatusStatus) DeepCopyInto(out *HostQoSNodeStatusStatus) {
 		*out = make([]HostQoSPolicyBindingStatus, len(*in))
 		for i := range *in {
 			(*in)[i].DeepCopyInto(&(*out)[i])
+		}
+	}
+	if in.OmittedBindings != nil {
+		in, out := &in.OmittedBindings, &out.OmittedBindings
+		*out = make(map[HostQoSPolicyState]int32, len(*in))
+		for key, val := range *in {
+			(*out)[key] = val
 		}
 	}
 	if in.LastTransitionTime != nil {
