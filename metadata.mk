@@ -17,7 +17,7 @@ RUST_BUILD_VER=1.99.1
 
 # Calico Enterprise shipping images now builds on UBI 10. For Calico OSS to Enterprise merges,
 # please don't downgrade the base image back to UBI 9.
-CALICO_BASE_VER=ubi10-1796761400
+CALICO_BASE_VER=ubi10-1797541266
 
 # Version of various tools used in the build and tests.
 COREDNS_VERSION=1.5.2
@@ -50,7 +50,7 @@ CALICO_VERSION=v3.33.0
 # them; see the regex managers in renovate.json.
 ELASTIC_VERSION=8.19.26
 KIBANA_VERSION=8.19.26
-PROMETHEUS_VERSION=v3.16.0
+PROMETHEUS_VERSION=v3.17.0
 ALERTMANAGER_VERSION=v0.35.1
 
 # The Semaphore calico-private ID, used when making calls to the Semaphore API.
@@ -83,7 +83,7 @@ GIT_USE_SSH = true
 EXTRA_DOCKER_ARGS += -e GOPRIVATE=github.com/tigera/*
 
 # The version of BIRD to use for calico/node builds and confd tests.
-BIRD_VERSION=v0.3.3-223-gdfb7352a
+BIRD_VERSION=v0.3.3-228-g4d6cbbeb
 
 # DEV_REGISTRIES configures the container image registries which are built from this
 # repository.
